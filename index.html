@@ -1,24 +1,25 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>STATUS | Fotografía y Diseño Web</title>
+  <title>STATUS. | Fotografía y Diseño Web en Buenos Aires</title>
 
   <meta
     name="description"
-    content="Fotografía profesional y diseño web para profesionales y pequeños negocios."
+    content="Fotografía profesional y diseño web para profesionales, comercios y emprendimientos en Buenos Aires."
   />
 
-  <meta property="og:title" content="STATUS" />
+  <meta property="og:title" content="STATUS. | Fotografía y Diseño Web" />
   <meta
     property="og:description"
-    content="Fotografía profesional y diseño web para negocios y profesionales."
+    content="Creamos la imagen y la presencia digital que tu negocio necesita. Fotografía profesional y desarrollo web en Buenos Aires."
   />
   <meta property="og:type" content="website" />
 
   <style>
+    /* Editorial color palette & typography tokens */
     :root {
       --bg-cream: #f7f5f2;
       --bg-white: #ffffff;
@@ -46,10 +47,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .font-serif {
-      font-family: var(--font-serif);
-    }
-
+    /* Layout containers */
     .container {
       width: 100%;
       max-width: 80rem;
@@ -74,13 +72,14 @@
       font-size: 0.875rem;
     }
 
-    /* NAVBAR */
+    /* Sticky frosted-glass navbar */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background-color: rgba(255, 255, 255, 0.82);
+      background-color: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border-hairline);
     }
 
@@ -88,6 +87,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 1rem;
       padding-top: 1.25rem;
       padding-bottom: 1.25rem;
     }
@@ -101,18 +101,22 @@
       text-decoration: none;
     }
 
+    /* Visible on both mobile and desktop */
     .nav-links {
-      display: none;
-      gap: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
       text-transform: uppercase;
-      letter-spacing: 0.2em;
-      font-size: 0.875rem;
+      letter-spacing: 0.16em;
+      font-size: 0.75rem;
       color: #27272a;
     }
 
     .nav-links a {
       color: inherit;
       text-decoration: none;
+      padding: 0.25rem 0;
       transition: color 0.2s ease;
     }
 
@@ -120,72 +124,85 @@
       color: #52525b;
     }
 
-    /* HERO */
+    /* Hero section */
     .hero {
-      padding-top: 7rem;
-      padding-bottom: 7rem;
+      padding-top: 5.5rem;
+      padding-bottom: 5.5rem;
     }
 
     .hero-title {
       margin: 1.5rem 0 0;
       font-family: var(--font-serif);
-      font-size: 3rem;
+      font-size: 2.75rem;
       font-weight: 700;
       line-height: 1.15;
       max-width: 64rem;
     }
 
     .hero-copy {
-      margin: 2rem 0 0;
+      margin: 1.75rem 0 0;
       font-size: 1.125rem;
       color: var(--ink-muted);
       max-width: 42rem;
+    }
+
+    .hero-price-note {
+      margin: 1rem 0 0;
+      font-size: 0.95rem;
+      color: var(--ink-main);
+      font-weight: 600;
     }
 
     .actions {
       display: flex;
       flex-wrap: wrap;
       gap: 1rem;
-      margin-top: 3rem;
+      margin-top: 2rem;
     }
 
+    /* Pill buttons */
     .btn-primary,
     .btn-outline {
       display: inline-block;
-      padding: 1rem 2rem;
+      padding: 0.95rem 1.85rem;
       border-radius: 9999px;
       text-decoration: none;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      font-weight: 500;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
     .btn-primary {
       background-color: #09090b;
       color: #ffffff;
+      border: 1px solid #09090b;
     }
 
     .btn-primary:hover {
       background-color: #27272a;
+      border-color: #27272a;
     }
 
     .btn-outline {
       border: 1px solid #09090b;
       color: var(--ink-main);
+      background-color: transparent;
     }
 
     .btn-outline:hover {
       background-color: #f4f4f5;
     }
 
-    /* SECTIONS */
+    /* Alternating editorial sections */
     .section-white {
       background-color: var(--bg-white);
-      padding-top: 6rem;
-      padding-bottom: 6rem;
+      padding-top: 5.5rem;
+      padding-bottom: 5.5rem;
     }
 
     .section-cream {
-      padding-top: 6rem;
-      padding-bottom: 6rem;
+      background-color: var(--bg-cream);
+      padding-top: 5.5rem;
+      padding-bottom: 5.5rem;
     }
 
     .center {
@@ -203,13 +220,13 @@
     .contact-heading {
       margin: 1rem 0 0;
       font-family: var(--font-serif);
-      font-size: 3rem;
+      font-size: 2.75rem;
       font-weight: 700;
       line-height: 1.15;
     }
 
     .lead-copy {
-      margin: 2rem auto 0;
+      margin: 1.75rem auto 0;
       color: var(--ink-muted);
       font-size: 1.125rem;
       max-width: 48rem;
@@ -225,29 +242,17 @@
       justify-content: center;
     }
 
-    .btn-contact {
-      display: inline-block;
-      padding: 1rem 2rem;
-      border-radius: 9999px;
-      border: 1px solid #09090b;
-      color: var(--ink-main);
-      text-decoration: none;
-      transition: background-color 0.2s ease;
-    }
-
-    .btn-contact:hover {
-      background-color: var(--bg-white);
-    }
-
-    /* GRIDS */
+    /* Services 3-column grid */
     .services-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 2rem;
-      margin-top: 4rem;
+      margin-top: 3.5rem;
     }
 
     .service-card {
+      display: flex;
+      flex-direction: column;
       background-color: var(--bg-white);
       border: 1px solid var(--border-hairline);
       padding: 2rem;
@@ -260,7 +265,7 @@
     }
 
     .service-title {
-      margin: 0 0 1rem;
+      margin: 0 0 0.75rem;
       font-family: var(--font-serif);
       font-size: 1.5rem;
       font-weight: 400;
@@ -269,19 +274,31 @@
     .service-copy {
       margin: 0;
       color: var(--ink-muted);
+      flex-grow: 1;
     }
 
+    .service-price {
+      margin: 1.5rem 0 0;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-main);
+    }
+
+    /* Process 4-column grid */
     .process-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 2.5rem;
-      margin-top: 4rem;
+      margin-top: 3.5rem;
     }
 
     .step-number {
       font-family: var(--font-serif);
       font-size: 3rem;
       line-height: 1;
+      color: var(--ink-main);
     }
 
     .step-copy {
@@ -289,9 +306,10 @@
       color: var(--ink-muted);
     }
 
-    /* FOOTER */
+    /* Footer */
     .site-footer {
       border-top: 1px solid var(--border-hairline);
+      background-color: var(--bg-white);
       padding-top: 3rem;
       padding-bottom: 3rem;
       text-align: center;
@@ -312,15 +330,28 @@
     .footer-subline {
       margin: 0.5rem 0 0;
       color: var(--ink-muted);
+      font-size: 0.95rem;
     }
 
+    /* Responsive breakpoints */
     @media (min-width: 768px) {
       .nav-links {
-        display: flex;
+        gap: 2rem;
+        letter-spacing: 0.2em;
+        font-size: 0.875rem;
+      }
+
+      .hero {
+        padding-top: 7rem;
+        padding-bottom: 7rem;
       }
 
       .hero-title {
         font-size: 4.5rem;
+      }
+
+      .contact-heading {
+        font-size: 3rem;
       }
 
       .services-grid {
@@ -345,17 +376,9 @@
       </a>
 
       <nav aria-label="Navegación principal" class="nav-links">
-        <a href="#nosotros">
-          Nosotros
-        </a>
-
-        <a href="#servicios">
-          Servicios
-        </a>
-
-        <a href="#contacto">
-          Contacto
-        </a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#contacto">Contacto</a>
       </nav>
 
     </div>
@@ -378,6 +401,10 @@
         Combinamos fotografía profesional y desarrollo web para ayudar a
         profesionales y pequeños negocios a comunicar mejor sus servicios,
         generar confianza y destacar online.
+      </p>
+
+      <p class="hero-price-note">
+        Presupuesto a medida según alcance · Escribinos por Instagram o Email.
       </p>
 
       <div class="actions">
@@ -404,13 +431,13 @@
         </span>
 
         <h2 class="section-heading">
-          Fotografía y desarrollo web en un mismo equipo.
+          Fotografía y desarrollo web en un mismo lugar.
         </h2>
 
         <p class="lead-copy">
           Unimos imagen y tecnología para ayudar a profesionales,
           emprendimientos y pequeños negocios a construir una presencia
-          digital clara, moderna y profesional.
+          digital clara, rápida y lista para generar consultas.
         </p>
 
       </div>
@@ -418,66 +445,85 @@
     </section>
 
     <!-- SERVICIOS -->
-    <section id="servicios" class="container section-cream">
+    <section id="servicios" class="section-cream">
 
-      <span class="eyebrow">
-        Servicios
-      </span>
+      <div class="container">
 
-      <h2 class="section-heading">
-        Lo que hacemos
-      </h2>
+        <span class="eyebrow">
+          Servicios
+        </span>
 
-      <div class="services-grid">
+        <h2 class="section-heading">
+          Lo que hacemos
+        </h2>
 
-        <div class="service-card">
+        <div class="services-grid">
 
-          <div class="service-icon" aria-hidden="true">
-            📸
-          </div>
+          <!-- Servicio 1 -->
+          <article class="service-card">
 
-          <h3 class="service-title">
-            Fotografía
-          </h3>
+            <div class="service-icon" aria-hidden="true">
+              📸
+            </div>
 
-          <p class="service-copy">
-            Fotografía para profesionales, negocios,
-            productos, gastronomía y redes sociales.
-          </p>
+            <h3 class="service-title">
+              Fotografía
+            </h3>
 
-        </div>
+            <p class="service-copy">
+              Sesiones para profesionales, productos, gastronomía y redes sociales,
+              editadas y listas para publicar.
+            </p>
 
-        <div class="service-card">
+            <p class="service-price">
+              Cotización según sesión y cantidad de fotos
+            </p>
 
-          <div class="service-icon" aria-hidden="true">
-            💻
-          </div>
+          </article>
 
-          <h3 class="service-title">
-            Diseño Web
-          </h3>
+          <!-- Servicio 2 -->
+          <article class="service-card">
 
-          <p class="service-copy">
-            Landing pages y sitios web modernos,
-            rápidos y adaptados a dispositivos móviles.
-          </p>
+            <div class="service-icon" aria-hidden="true">
+              💻
+            </div>
 
-        </div>
+            <h3 class="service-title">
+              Diseño Web
+            </h3>
 
-        <div class="service-card">
+            <p class="service-copy">
+              Landing pages y sitios web rápidos, claros y adaptados a celular
+              para presentar tus servicios y recibir consultas.
+            </p>
 
-          <div class="service-icon" aria-hidden="true">
-            🎨
-          </div>
+            <p class="service-price">
+              Cotización según tipo de web y secciones
+            </p>
 
-          <h3 class="service-title">
-            Imagen Digital
-          </h3>
+          </article>
 
-          <p class="service-copy">
-            Contenido visual, identidad de marca
-            y presencia digital para potenciar tu proyecto.
-          </p>
+          <!-- Servicio 3 -->
+          <article class="service-card">
+
+            <div class="service-icon" aria-hidden="true">
+              ✨
+            </div>
+
+            <h3 class="service-title">
+              Pack Foto + Web
+            </h3>
+
+            <p class="service-copy">
+              Material fotográfico y sitio web resueltos en un mismo flujo,
+              sin coordinar proveedores por separado.
+            </p>
+
+            <p class="service-price">
+              Propuesta integral según alcance del proyecto
+            </p>
+
+          </article>
 
         </div>
 
@@ -501,43 +547,23 @@
         <div class="process-grid">
 
           <div>
-            <div class="step-number">
-              01
-            </div>
-
-            <p class="step-copy">
-              Conocemos tu proyecto y tus objetivos.
-            </p>
+            <div class="step-number">01</div>
+            <p class="step-copy">Definimos qué necesitás y qué objetivo tiene el proyecto.</p>
           </div>
 
           <div>
-            <div class="step-number">
-              02
-            </div>
-
-            <p class="step-copy">
-              Creamos el material visual necesario.
-            </p>
+            <div class="step-number">02</div>
+            <p class="step-copy">Hacemos las fotos del negocio, producto o servicio.</p>
           </div>
 
           <div>
-            <div class="step-number">
-              03
-            </div>
-
-            <p class="step-copy">
-              Diseñamos tu presencia digital.
-            </p>
+            <div class="step-number">03</div>
+            <p class="step-copy">Diseñamos y armamos la página enfocada en claridad.</p>
           </div>
 
           <div>
-            <div class="step-number">
-              04
-            </div>
-
-            <p class="step-copy">
-              Publicamos y acompañamos el lanzamiento.
-            </p>
+            <div class="step-number">04</div>
+            <p class="step-copy">Publicamos y dejamos todo listo para difundir.</p>
           </div>
 
         </div>
@@ -560,23 +586,23 @@
         </h2>
 
         <p class="contact-copy">
-          Cuéntanos qué necesitas y te ayudaremos a encontrar
-          la mejor solución para tu negocio.
+          Escribinos por Instagram o correo y te decimos cómo encararlo
+          con un alcance claro.
         </p>
 
         <div class="actions actions-center">
-
-          <a href="mailto:hola.statusagency@gmail.com" class="btn-contact">
-            Email
-          </a>
 
           <a
             href="https://www.instagram.com/statusagency.ar"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn-contact"
+            class="btn-primary"
           >
             Instagram
+          </a>
+
+          <a href="mailto:hola.statusagency@gmail.com" class="btn-outline">
+            Email
           </a>
 
         </div>
